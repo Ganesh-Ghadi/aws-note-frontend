@@ -19,15 +19,15 @@ jobs:
     steps:
       # Step 1: Download your repository's code onto the runner machine (runner is newly created ubuntu server).
       # Without this, the runner machine would be completely empty.
-      - name: Checkout code           # actions is github's organization name and checkout is repo with version 4. name : checkout code is the label which we see on pipelie terminal
-        uses: actions/checkout@v4    #actions/checkout@v4 is a pre-built offical GitHub Action that checks out your repository code to the runner ( it does the same as git clone).
+      - name: Checkout code
+        uses: actions/checkout@v5
                                     
       # Step 2: Install a specific version of Node.js on the runner machine.
       # This is necessary so we can use 'npm' commands.
       - name: Setup Node.js
-        uses: actions/setup-node@v4  #actions/setup-node@v4 is a pre-built offical GitHub Action that installs a specific version of Node.js on the runner machine.
+        uses: actions/setup-node@v5
         with:
-          node-version: "24.13.2"
+          node-version: "24"
 
       # Step 3: Install dependencies and build the React/Vite app.
       - name: Install & Build
