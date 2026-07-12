@@ -20,7 +20,7 @@ export const Header: React.FC<HeaderProps> = ({ onAddNote }) => {
           className="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0"
         >
           <PlusCircle size={16} />
-          New Note
+          New Note updated
         </button>
       </div>
     </header>
