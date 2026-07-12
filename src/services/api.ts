@@ -1,7 +1,7 @@
 import axios from 'axios';
 import type { Note, NoteInput } from '../types/note';
 
-const API_URL = import.meta.env.VITE_API_URL;
+const API_URL = import.meta.env.VITE_API_URL || '/api/notes';
 
 export const getNotes = async (): Promise<Note[]> => {
   const response = await axios.get(API_URL);
