@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import type { Note, NoteInput } from '../types/note';
 import { X } from 'lucide-react';
+import { FileUpload } from './FileUpload';
 
 interface NoteModalProps {
   isOpen: boolean;
@@ -12,6 +13,7 @@ interface NoteModalProps {
 export const NoteModal: React.FC<NoteModalProps> = ({ isOpen, onClose, onSave, note }) => {
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
+  const [attachment, setAttachment] = useState<File | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
@@ -22,6 +24,7 @@ export const NoteModal: React.FC<NoteModalProps> = ({ isOpen, onClose, onSave, n
       setTitle('');
       setContent('');
     }
+    setAttachment(null); // Reset file selection when opening/closing or changing note
   }, [note, isOpen]);
 
   if (!isOpen) return null;
@@ -32,7 +35,7 @@ export const NoteModal: React.FC<NoteModalProps> = ({ isOpen, onClose, onSave, n
     
     setIsSubmitting(true);
     try {
-      await onSave({ title, content });
+      await onSave({ title, content, attachment });
       onClose();
     } finally {
       setIsSubmitting(false);
@@ -86,10 +89,21 @@ export const NoteModal: React.FC<NoteModalProps> = ({ isOpen, onClose, onSave, n
               id="content"
               value={content}
               onChange={(e) => setContent(e.target.value)}
-              rows={8}
+              rows={6}
               className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-slate-800 placeholder:text-slate-400 resize-none"
               placeholder="Write your note here..."
               required
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1.5">
+              Attachment <span className="text-slate-400 font-normal">(Optional)</span>
+            </label>
+            <FileUpload 
+              onFileSelect={setAttachment} 
+              selectedFile={attachment} 
+              existingFileUrl={note?.attachmentUrl}
             />
           </div>
           
@@ -104,9 +118,11 @@ export const NoteModal: React.FC<NoteModalProps> = ({ isOpen, onClose, onSave, n
             <button
               type="submit"
               disabled={isSubmitting || !title.trim() || !content.trim()}
-              className="px-5 py-2.5 text-sm font-medium bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 focus:ring-4 focus:ring-indigo-500/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm"
+              className="px-5 py-2.5 text-sm font-medium bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 focus:ring-4 focus:ring-indigo-500/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm flex items-center justify-center min-w-[100px]"
             >
-              {isSubmitting ? 'Saving...' : 'Save Note'}
+              {isSubmitting ? (
+                 <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+              ) : 'Save Note'}
             </button>
           </div>
         </form>
